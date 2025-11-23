@@ -1,37 +1,34 @@
-# **Despliegue de Zabbix 7.0 con MySQL 8 usando Docker Compose**
+# Despliegue de Zabbix 7.0 con MySQL 8 usando Docker Compose
 
 Este proyecto forma parte de mi formación en el Bootcamp de Ciberseguridad Full Stack de KeepCoding.  
-El objetivo es desplegar una plataforma completa de **Zabbix 7.0** sobre **MySQL 8**, utilizando Docker y Docker Compose.
-
-El entorno incluye base de datos, servidor Zabbix, frontend web y agente, cada uno en su propio contenedor, con red interna y persistencia.
+Despliego una plataforma completa de **Zabbix 7.0** con **MySQL 8** usando Docker y Docker Compose, simulando un entorno real de monitorización.
 
 ---
 
-## 🚀 **Tecnologías utilizadas**
+## 🚀 Tecnologías utilizadas
 - Docker  
 - Docker Compose  
 - Zabbix 7.0 (Alpine)  
 - MySQL 8  
-- Redes internas Docker  
+- Redes Docker  
 - Linux  
 
 ---
 
-## 🧩 **Arquitectura del despliegue**
+## 🧩 Arquitectura del despliegue
 
 El entorno está formado por:
 
-- Un contenedor **MySQL 8** configurado con:  
-  `--innodb-use-native-aio=0`  
-- Un contenedor **Zabbix Server**  
-- Un contenedor **Zabbix Web (Nginx + PHP-FPM)**  
-- Un contenedor **Zabbix Agent**  
-- Una **red interna Docker**  
-- **Volúmenes persistentes** para datos  
+- **MySQL 8** con: `--innodb-use-native-aio=0`  
+- **Zabbix Server**  
+- **Zabbix Web (Nginx + PHP-FPM)**  
+- **Zabbix Agent**  
+- **Red interna Docker**  
+- **Volúmenes persistentes**
 
 ---
 
-## 📦 **docker-compose.yml**
+## 📦 docker-compose.yml
 
 ```yaml
 version: '3.9'
@@ -102,31 +99,31 @@ networks:
 
 volumes:
   mysql_data:
-▶️ Cómo desplegarlo
+```
 
-En la carpeta donde tengas el archivo docker-compose.yml, ejecuta:
+---
 
+## ▶️ Cómo desplegarlo
+
+En la carpeta donde esté el archivo:
+
+```bash
 docker compose up -d
+```
 
+Interfaz web:  
+**http://localhost:8080**
 
-Luego accede a la interfaz web:
+Credenciales por defecto:  
+- Usuario: **Admin**  
+- Contraseña: **zabbix**
 
-🔗 http://localhost:8080
+---
 
-Credenciales por defecto:
+## 📘 Qué aprendí
 
-Usuario: Admin
-
-Contraseña: zabbix
-
-📘 Qué aprendí con este proyecto
-
-Levantar una plataforma completa usando Docker Compose.
-
-Ajustar MySQL para compatibilidad con Zabbix.
-
-Gestionar múltiples contenedores conectados entre sí.
-
-Usar volúmenes para persistencia.
-
-Configurar una plataforma de monitorización profesional.
+- Levantar una plataforma completa con Docker Compose  
+- Configurar MySQL para compatibilidad  
+- Gestionar redes y volúmenes  
+- Conectar múltiples servicios  
+- Deploy profesional de Zabbix  
