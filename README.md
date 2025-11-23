@@ -1,42 +1,39 @@
-Despliegue de Zabbix 7.0 con MySQL 8 usando Docker Compose
+# **Despliegue de Zabbix 7.0 con MySQL 8 usando Docker Compose**
 
-Este proyecto forma parte de mi formación en el Bootcamp de Ciberseguridad Full Stack de KeepCoding. El objetivo es desplegar una plataforma completa de Zabbix 7.0 sobre MySQL 8 utilizando Docker y Docker Compose, simulando un entorno real de monitorización.
+Este proyecto forma parte de mi formación en el Bootcamp de Ciberseguridad Full Stack de KeepCoding.  
+El objetivo es desplegar una plataforma completa de **Zabbix 7.0** sobre **MySQL 8**, utilizando Docker y Docker Compose.
 
-El despliegue incluye base de datos, servidor Zabbix, frontend web y agente, cada uno en su propio contenedor, con red interna y persistencia.
+El entorno incluye base de datos, servidor Zabbix, frontend web y agente, cada uno en su propio contenedor, con red interna y persistencia.
 
-🚀 Tecnologías utilizadas
+---
 
-Docker
+## 🚀 **Tecnologías utilizadas**
+- Docker  
+- Docker Compose  
+- Zabbix 7.0 (Alpine)  
+- MySQL 8  
+- Redes internas Docker  
+- Linux  
 
-Docker Compose
+---
 
-Zabbix 7.0 (Alpine)
+## 🧩 **Arquitectura del despliegue**
 
-MySQL 8
+El entorno está formado por:
 
-Redes internas Docker
+- Un contenedor **MySQL 8** configurado con:  
+  `--innodb-use-native-aio=0`  
+- Un contenedor **Zabbix Server**  
+- Un contenedor **Zabbix Web (Nginx + PHP-FPM)**  
+- Un contenedor **Zabbix Agent**  
+- Una **red interna Docker**  
+- **Volúmenes persistentes** para datos  
 
-Linux
+---
 
-🧩 Arquitectura del despliegue
+## 📦 **docker-compose.yml**
 
-El entorno está compuesto por:
-
-Un contenedor MySQL 8 configurado con la opción:
---innodb-use-native-aio=0
-
-Un contenedor Zabbix Server
-
-Un contenedor Zabbix Web (Nginx + PHP-FPM)
-
-Un contenedor Zabbix Agent
-
-Una red Docker interna para aislar los servicios
-
-Volúmenes persistentes para la base de datos y datos de Zabbix
-
-📦 docker-compose.yml
-
+```yaml
 version: '3.9'
 
 services:
@@ -105,7 +102,6 @@ networks:
 
 volumes:
   mysql_data:
-
 ▶️ Cómo desplegarlo
 
 En la carpeta donde tengas el archivo docker-compose.yml, ejecuta:
@@ -113,23 +109,24 @@ En la carpeta donde tengas el archivo docker-compose.yml, ejecuta:
 docker compose up -d
 
 
-Luego accede al frontend de Zabbix:
+Luego accede a la interfaz web:
 
-http://localhost:8080
+🔗 http://localhost:8080
 
-Usuario por defecto: Admin
+Credenciales por defecto:
+
+Usuario: Admin
+
 Contraseña: zabbix
 
 📘 Qué aprendí con este proyecto
 
 Levantar una plataforma completa usando Docker Compose.
 
-Configurar MySQL 8 para compatibilidad con Zabbix 7.0.
+Ajustar MySQL para compatibilidad con Zabbix.
 
-Crear entornos con múltiples contenedores trabajando juntos.
+Gestionar múltiples contenedores conectados entre sí.
 
-Gestionar persistencia con volúmenes.
+Usar volúmenes para persistencia.
 
-Usar redes Docker para aislar servicios.
-
-Configurar una herramienta de monitorización usada en entornos reales.
+Configurar una plataforma de monitorización profesional.
